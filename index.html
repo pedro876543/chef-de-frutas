@@ -487,9 +487,49 @@ body.mode-chase .final .num,body.mode-chase .rec-best .num{color:#c98a00}
 .cz-note{font-size:.82em;font-weight:600;color:var(--ink2);margin:.45em 0 .2em;min-height:2.4em}
 .cz-foot{margin-top:.2em}
 #czDiffSeg button.active{background:var(--sel)}
+
+/* ===== Menus com fundo próprio (o jogo não aparece atrás) ===== */
+body{--mb1:#fff6e4;--mb2:#ffe2b4}
+body.mode-ing{--mb1:#f1f7fd;--mb2:#cbe1f4}
+body.mode-study{--mb1:#f5f8ff;--mb2:#cddbff}
+body.mode-jewels{--mb1:#fff2fb;--mb2:#ecd0f6}
+body.mode-chase{--mb1:#fff8e6;--mb2:#e8daf6}
+body.inmenu #app,body.inmenu[class*="mode-"] #app{background:linear-gradient(var(--mb1),var(--mb2))}
+body.inmenu #app::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,var(--ribbon) 0 26px,#fff 26px 52px);-webkit-mask:radial-gradient(circle at 13px 9px,#000 12.5px,transparent 13px) 0 0/26px 100%,linear-gradient(#000,#000) 0 0/100% 9px no-repeat;mask:radial-gradient(circle at 13px 9px,#000 12.5px,transparent 13px) 0 0/26px 100%,linear-gradient(#000,#000) 0 0/100% 9px no-repeat;opacity:.9;pointer-events:none}
+body.inmenu #game{visibility:hidden}
+body.inmenu[class*="mode-"] .screen,body.inmenu[class*="mode-"] #menu{background:none}
+body.inmenu[class*="mode-"] #touch{background:none;border-top-color:transparent;pointer-events:none}
+body.inmenu #touch>*{visibility:hidden}
+body.inmenu .panel{box-shadow:0 .3em 0 var(--ink)}
+body.inmenu[class*="mode-"] #menu .panel,body.inmenu[class*="mode-"] #czHome .panel{background:none;border-color:transparent;box-shadow:none}
+body.inmenu #menu .math-deco{display:none}
+#menu .panel,#czHome .panel{width:min(42em,100%)}
+#menu .area-tabs,#czHome .area-tabs{max-width:30em;margin-left:auto;margin-right:auto;background:rgba(255,255,255,.55)}
+#menu .title{max-width:30em;margin:0 auto .7em}
+#view:not(.narrow):not(.short) .cz-head{flex-direction:row;justify-content:center;gap:1.4em}
+#view:not(.narrow):not(.short) #czHero{width:13em}
+#view:not(.narrow):not(.short) .cz-hcard canvas{max-width:4.6em}
+#czHome .cz-heroes{margin-bottom:.9em}
+#czHome .mgroups{margin-top:1em}
+#view:not(.narrow) #czHome .btn.play{font-size:1.7em}
+.mgroups{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:1.3em;text-align:left}
+.mgroups.two{grid-template-columns:repeat(2,1fr)}
+.mg-t{font-size:.74em;font-weight:700;letter-spacing:.12em;color:var(--ink2);margin:0 0 .45em .25em}
+.mg-b{display:grid;gap:.5em}
+.mg .mbtn{min-height:3.5em;width:100%}
+.mg .mt{display:flex;flex-direction:column;gap:.1em;min-width:0}
+.mg .mt small{font-size:.76em;font-weight:600;color:var(--ink2);letter-spacing:.02em}
+.mg.soft .mbtn{border-width:.1em;box-shadow:none;background:rgba(255,255,255,.62)}
+.mg.soft .mbtn:hover{background:#fff}
+#view.narrow .mgroups{grid-template-columns:1fr;gap:.8em}
+#view.narrow .mg-b,.mgroups.two .mg-b{grid-template-columns:1fr 1fr}
+#view.short .mgroups{gap:.7em;margin-top:.8em}
+#view.short .mg-b{gap:.35em}
+#view.short .mg .mbtn{min-height:2.7em}
+body.touch .howto .kb,body:not(.touch) .howto .tc{display:none}
 </style>
 </head>
-<body class="mode-fruits">
+<body class="mode-fruits inmenu">
 <div id="app">
   <div id="stage">
     <div id="view">
@@ -550,21 +590,22 @@ body.mode-chase .final .num,body.mode-chase .rec-best .num{color:#c98a00}
             <h1 class="disp outline" id="titleMain">PEGA-FRUTAS</h1>
             <div class="tag" id="titleTag"></div>
           </div>
-          <div class="cur-sel">
-            <span class="pill" id="curMode">🍎 Modo Frutas</span>
-            <span class="pill" id="curScene">🍳 Cozinha</span>
-            <span class="pill" id="curBest">🏆 0</span>
-          </div>
           <button class="btn play disp" id="btnPlay">▶ JOGAR</button>
-          <div class="menu-grid">
-            <button class="mbtn" data-go="modes"><span class="mi">🎮</span>ESCOLHER MODO</button>
-            <button class="mbtn" data-go="scenes"><span class="mi">🗺️</span>ESCOLHER CENÁRIO</button>
-            <button class="mbtn" data-go="custom"><span class="mi" id="mbCustIco">👨‍🍳</span><span id="mbCustTxt">PERSONALIZAR CHEF</span></button>
-            <button class="mbtn" data-go="tutorial" id="mbTut"><span class="mi">❓</span>COMO JOGAR<span class="badge-new" id="tutBadge">NOVO</span></button>
-            <button class="mbtn" data-go="records"><span class="mi">🏆</span>RECORDES</button>
-            <button class="mbtn" id="mbSound"><span class="mi">🔊</span><span id="mbSoundTxt">SONS E MÚSICA</span></button>
+          <div class="mgroups">
+            <section class="mg"><h2 class="mg-t">PARTIDA</h2><div class="mg-b">
+              <button class="mbtn" data-go="modes"><span class="mi" id="curModeIco">🍎</span><span class="mt"><small>Modo</small><span id="curMode">Frutas</span></span></button>
+              <button class="mbtn" data-go="scenes"><span class="mi" id="curSceneIco">🍳</span><span class="mt"><small>Cenário</small><span id="curScene">Cozinha</span></span></button>
+            </div></section>
+            <section class="mg soft"><h2 class="mg-t">JOGADOR</h2><div class="mg-b">
+              <button class="mbtn" data-go="custom"><span class="mi" id="mbCustIco">👨‍🍳</span><span id="mbCustTxt">PERSONALIZAR CHEF</span></button>
+              <button class="mbtn" data-go="records"><span class="mi">🏆</span><span class="mt"><span>RECORDES</span><small id="curBest">Melhor: 0</small></span></button>
+            </div></section>
+            <section class="mg soft"><h2 class="mg-t">AJUDA E SOM</h2><div class="mg-b">
+              <button class="mbtn" data-go="tutorial" id="mbTut"><span class="mi">❓</span>COMO JOGAR<span class="badge-new" id="tutBadge">NOVO</span></button>
+              <button class="mbtn" id="mbSound"><span class="mi">🔊</span><span id="mbSoundTxt">SONS E MÚSICA</span></button>
+            </div></section>
           </div>
-          <div class="howto" id="howto"><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> para mover · <kbd>P</kbd> pausa · <kbd>Enter</kbd> joga<br>No celular: arraste o dedo na tela ou use os botões</div>
+          <div class="howto" id="howto"><span class="kb"><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> para mover · <kbd>P</kbd> pausa · <kbd>Enter</kbd> joga</span><span class="tc">Arraste o dedo na tela ou use os botões</span></div>
           <p class="credits">Feito por Pedro Henrique de Lima</p>
         </div>
       </div>
@@ -665,21 +706,20 @@ body.mode-chase .final .num,body.mode-chase .rec-best .num{color:#c98a00}
               <h1 class="disp outline">CAÇADA À<br>BORBOLETA</h1>
             </div>
           </div>
-          <div class="cur-sel">
-            <span class="pill" id="czCurScene">🗼 Paris</span>
-            <span class="pill" id="czCurDiff">🐝 Normal</span>
-            <span class="pill" id="czCurBest">🏆 0</span>
-          </div>
           <div class="section-lbl cz-hlbl">ESCOLHA A HEROÍNA</div>
           <div class="cz-heroes" id="czHeroes" role="radiogroup" aria-label="Visual da heroína"></div>
           <button class="btn play disp" id="czPlay">▶ INICIAR CAÇADA</button>
-          <div class="menu-grid">
-            <button class="mbtn" data-go="czScenes"><span class="mi">🗺️</span>ESCOLHER CENÁRIO</button>
-            <button class="mbtn" data-go="czInfo"><span class="mi">📖</span>COMO FUNCIONA</button>
-            <button class="mbtn" data-go="czSettings"><span class="mi">⚙️</span>CONFIGURAÇÕES</button>
-            <button class="mbtn" data-go="czRecords"><span class="mi">🏆</span>RECORDES DA CAÇADA</button>
+          <div class="mgroups two">
+            <section class="mg"><h2 class="mg-t">PARTIDA</h2><div class="mg-b">
+              <button class="mbtn" data-go="czScenes"><span class="mi" id="czCurSceneIco">🗼</span><span class="mt"><small>Cenário</small><span id="czCurScene">Paris</span></span></button>
+              <button class="mbtn" data-go="czSettings"><span class="mi">⚙️</span><span class="mt"><span>CONFIGURAÇÕES</span><small id="czCurDiff">Normal</small></span></button>
+            </div></section>
+            <section class="mg soft"><h2 class="mg-t">AJUDA E RECORDES</h2><div class="mg-b">
+              <button class="mbtn" data-go="czInfo"><span class="mi">📖</span>COMO FUNCIONA</button>
+              <button class="mbtn" data-go="czRecords"><span class="mi">🏆</span><span class="mt"><span>RECORDES</span><small id="czCurBest">Melhor: 0</small></span></button>
+            </div></section>
           </div>
-          <div class="howto"><kbd>←</kbd><kbd>→</kbd> velocidade · <kbd>↑</kbd> pular · <kbd>↓</kbd> desviar · <kbd>E</kbd> laço · <kbd>P</kbd> pausa<br>No celular: botões da barra de baixo (tocar na tela também pula)</div>
+          <div class="howto"><span class="kb"><kbd>←</kbd><kbd>→</kbd> velocidade · <kbd>↑</kbd> pular · <kbd>↓</kbd> desviar · <kbd>E</kbd> laço · <kbd>P</kbd> pausa</span><span class="tc">Use os botões da barra de baixo (tocar na tela também pula)</span></div>
           <p class="credits">Feito por Pedro Henrique de Lima</p>
         </div>
       </div>
@@ -6640,14 +6680,15 @@ let toastT=null;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
 
 /* ================= TELAS ================= */
-function showScreen(id){curScreen=id;for(const s of $$('.screen'))s.classList.toggle('show',s.id===id);if(id)tutArrowTo(null);}
+const MENU_SCR=['menu','setup','modes','scenes','custom','records','czHome','czScenes','czInfo','czSettings','czRecords','tutPick'];
+function showScreen(id){curScreen=id;document.body.classList.toggle('inmenu',MENU_SCR.includes(id));for(const s of $$('.screen'))s.classList.toggle('show',s.id===id);if(id)tutArrowTo(null);}
 function setPlaying(on){document.body.classList.toggle('playing',on);hud.wrap.classList.toggle('show',on||G.state==='paused');}
 function soundLabel(){return Snd.sfxOn&&Snd.musOn?['🔊','SOM E MÚSICA']:Snd.sfxOn?['🔈','SÓ EFEITOS']:['🔇','SEM SOM'];}
 function syncUI(){
   const M=MODES[G.mode],S=SCENES[G.scene];
-  $('#curMode').textContent=M.emoji+' '+M.full;
-  $('#curScene').textContent=S.icon+' '+S.label;
-  $('#curBest').textContent='🏆 '+REC[G.mode].best;
+  $('#curModeIco').textContent=M.emoji;$('#curMode').textContent=M.name;
+  $('#curSceneIco').textContent=S.icon;$('#curScene').textContent=S.label;
+  $('#curBest').textContent='Melhor: '+REC[G.mode].best;
   $('#titleMain').textContent=M.title;$('#titleMain').classList.toggle('long',M.title.length>15);
   {const ht=$('#howto');if(ht){if(!ht.dataset.def)ht.dataset.def=ht.innerHTML;ht.innerHTML=G.mode==='chase'?'<kbd>←</kbd><kbd>→</kbd> velocidade · <kbd>↑</kbd> pular · <kbd>↓</kbd> desviar · <kbd>E</kbd> laço · <kbd>P</kbd> pausa<br>No celular: use os botões da barra de baixo (tocar na tela também pula)':ht.dataset.def;}}
   $('#ribbonTxt').textContent=M.ribbon||'CHEF';
@@ -6908,7 +6949,7 @@ const CABIN_STORY=[
 const PL={phase:null,t:0,p:null,q:null,prev:null,prevScreen:null,zoom:null,hum:null};
 const warpEl=$('#warpFlash'),cabinEl=$('#cabin');
 function planeHitTest(e){
-  if(PL.phase||G.scene!=='sest'||!dyn||!dyn.pl||!dyn.pl.p)return false;
+  if(document.body.classList.contains('inmenu')||PL.phase||G.scene!=='sest'||!dyn||!dyn.pl||!dyn.pl.p)return false;
   if(G.state!=='playing'&&G.state!=='menu')return false;
   if(e.target.closest('.panel,button,.tut-card,.chip,#toast'))return false;
   const r=canvas.getBoundingClientRect();if(!r.width)return false;
@@ -7765,9 +7806,9 @@ function czRenderRecords(){
 function czSyncUI(){
   const cz=G.mode==='chase',S=SCENES[G.scene],D=CZ_DIFF[G.czDiff]||CZ_DIFF.normal;
   for(const b of $$('[data-area]')){const on=b.dataset.area===(cz?'chase':'orig');b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');}
-  if(cz)$('#czCurScene').textContent=S.icon+' '+S.label;
-  $('#czCurDiff').textContent=D.ico+' '+D.name;
-  {const HH=CZ_HEROES[G.czHero]||CZ_HEROES.bee;const hi=$('#czHIco');if(hi)hi.textContent=HH.ico;const cv=$('#czHero');if(cv)cv.setAttribute('aria-label','Heroína '+HH.name+' correndo atrás da borboleta');for(const b of $$('[data-czhero]')){const on=b.dataset.czhero===G.czHero;b.classList.toggle('active',on);b.setAttribute('aria-checked',on?'true':'false');}}$('#czCurBest').textContent='🏆 '+REC.chase.best;
+  if(cz){$('#czCurSceneIco').textContent=S.icon;$('#czCurScene').textContent=S.label;}
+  $('#czCurDiff').textContent='Nível: '+D.name;
+  {const HH=CZ_HEROES[G.czHero]||CZ_HEROES.bee;const hi=$('#czHIco');if(hi)hi.textContent=HH.ico;const cv=$('#czHero');if(cv)cv.setAttribute('aria-label','Heroína '+HH.name+' correndo atrás da borboleta');for(const b of $$('[data-czhero]')){const on=b.dataset.czhero===G.czHero;b.classList.toggle('active',on);b.setAttribute('aria-checked',on?'true':'false');}}$('#czCurBest').textContent='Melhor: '+REC.chase.best;
   for(const b of $$('[data-czdiff]'))b.classList.toggle('active',b.dataset.czdiff===G.czDiff);
   $('#czDiffNote').textContent=D.note;
   const ht=$('#czHintsTog');ht.textContent='⌨️ Dicas de teclas na tela: '+(G.czHints?'SIM':'NÃO');ht.classList.toggle('off',!G.czHints);
@@ -7807,5 +7848,6 @@ window.__chef={_ev:s=>eval(s),startChase,czThrow,czStartDuel,jewelTransform,jewe
 init();
 })();
 </script>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
