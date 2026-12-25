@@ -577,7 +577,7 @@ body.touch .cz-pw{right:.9em;bottom:1.3em}
 .tbtn::after,.cz-pw::after{content:"";position:absolute;inset:-12px -6px}
 #tL::after,#tR::after{inset:-12px -7px}
 @media (orientation:portrait){
-  body.touch #touch{padding-top:14px;padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+  body.touch #touch{padding-top:14px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   body.touch .tbtn{height:68px}
   .tbtn::after,#tL::after,#tR::after{inset:-17px -8px -36px}
   body.touch.mode-chase .tbtn{height:66px}
@@ -8451,6 +8451,15 @@ for(const[id,cmd]of[['#tJ','U'],['#tS','D'],['#tA','A']]){const el=$(id);
   el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();el.classList.add('on');try{el.setPointerCapture(e.pointerId);}catch(err){}czBtn(cmd,true);});
   const off=()=>{el.classList.remove('on');czBtn(cmd,false);};el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',()=>el.classList.remove('on'));el.addEventListener('contextmenu',e=>e.preventDefault());}
 $('#czAb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();Snd.init();if(G.mode==='chase'&&CZ.sub==='duel')czDuelInput('A');else czThrow();});
+/* toque na faixa, fora dos botões: vale o botão visível mais perto */
+{const bar=$('#touch'),own=new Map();
+bar.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.tbtn')||document.body.classList.contains('inmenu'))return;
+  let best=null,bd=1e9;for(const b of bar.querySelectorAll('.tbtn')){const q=b.getBoundingClientRect();if(!q.width)continue;const dx=Math.max(q.left-e.clientX,0,e.clientX-q.right),dy=Math.max(q.top-e.clientY,0,e.clientY-q.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=b;}}
+  if(!best||bd>70)return;e.preventDefault();own.set(e.pointerId,best);
+  best.dispatchEvent(new PointerEvent('pointerdown',{pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY,pointerType:e.pointerType,cancelable:true}));
+});
+for(const ev of['pointerup','pointercancel'])window.addEventListener(ev,e=>{const b=own.get(e.pointerId);if(!b)return;own.delete(e.pointerId);if(e.target!==b)b.dispatchEvent(new PointerEvent(ev,{pointerId:e.pointerId,pointerType:e.pointerType}));});}
 $('#czPw').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();Snd.init();czPower();});
 $('#czPw').addEventListener('contextmenu',e=>e.preventDefault());
 $('#czPw2').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();Snd.init();if(G.state==='playing'&&CZ.sub==='run'&&CZ.mark&&CZ.pw.c>=CZ_PW_NEED)czMark();});
