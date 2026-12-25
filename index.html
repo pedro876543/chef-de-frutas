@@ -584,6 +584,7 @@ body.touch .cz-pw{right:.9em;bottom:1.3em}
 }
 @media (orientation:landscape){
   body.touch .tbtn{margin-bottom:calc(36px + env(safe-area-inset-bottom))}
+  .tbtn::after,#tL::after,#tR::after{inset:-10px -12px}
   body.touch.mode-chase #tR{margin-bottom:calc(36px + 58px + 14px + env(safe-area-inset-bottom))}
   body.touch.mode-chase.playing #touchChase,body.touch.mode-chase #touchChase{margin:0 0 calc(36px + env(safe-area-inset-bottom));gap:14px;justify-self:center}
 }
