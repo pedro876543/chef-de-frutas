@@ -601,6 +601,7 @@ body.cz-sev.playing #banner{top:9.5%;transform:none}
 body.cz-sev.playing #banner>*{font-size:1.55em}
 body.cz-sev.playing #banner>*+*{font-size:1.05em}
 body.cz-back .cz-pw2{left:1em;right:auto;bottom:11.4em}
+.cz-hcard .lv{position:absolute;top:.25em;left:.25em;min-width:1.5em;height:1.5em;border-radius:.75em;background:#6d28d9;color:#fff;border:.12em solid var(--ink);display:grid;place-items:center;font:700 .78em/1 inherit;font-style:normal;font-weight:700;z-index:1}
 </style>
 </head>
 <body class="mode-fruits inmenu">
@@ -825,6 +826,8 @@ body.cz-back .cz-pw2{left:1em;right:auto;bottom:11.4em}
             <div class="cz-i"><b>★ Arma</b><p>Entre na mesma faixa da borboleta e use quando aparecer <b class="in">JÁ!</b> no botão. O acerto deixa você mais perto. Recarrega em 5 s. O Galo não tem arma.</p></div>
             <div class="cz-i"><b>🦋 As sete borboletas</b><p>Quando você chega perto, ela para e se multiplica em 7. A verdadeira aparece marcada só no começo; depois sobra um brilho dourado bem fraquinho. Acompanhe a troca de lugares e toque nela. Se errar demais ou demorar, ela foge.</p></div>
             <div class="cz-i"><b>✨ Poder</b><p>Pegue os brilhos do caminho para encher o poder.<br>🐝 <b class="in">Abelha:</b> paralisa a borboleta e aproxima você.<br>🐈‍⬛ <b class="in">Gato Preto:</b> corre mais e quebra tudo por 5 s.<br>🦊 <b class="in">Raposa:</b> uma cópia faz a borboleta voltar.<br>🐞 <b class="in">Joaninha:</b> sorteia mel, rede, patins, guarda-chuva ou leque.<br>🐢 <b class="in">Tartaruga:</b> bloqueia batidas por 5,5 s e prende a borboleta.<br>🐴 <b class="in">Cavalo:</b> teletransporta para mais perto quando ela está longe.<br>🐰 <b class="in">Coelho:</b> volta uns 5 s por um portal branco, com a vida que tinha.<br>🐲 <b class="in">Dragão:</b> vento traz a borboleta, água varre os obstáculos e raio paralisa.<br>🐍 <b class="in">Cobra:</b> marca um momento e volta a ele com fase, vidas e pontos, até no meio das 7. Sem vidas, a marca se perde.<br>🐵 <b class="in">Macaco:</b> joga um objeto sorteado e a borboleta fica tonta.<br>🐭 <b class="in">Rato:</b> 5 ratinhos por 6 s; batida perde um ratinho, não uma vida.<br>🐶 <b class="in">Cachorro:</b> a arma só marca a borboleta; o poder faz a bola trazer ela até você.<br>🐓 <b class="in">Galo:</b> escolhe na hora entre turbo, câmera lenta, voo por cima dos obstáculos e canto que atordoa. Enche com 12 brilhos.<br>Usado entre as 7, o poder faz 4 falsas sumirem. Com a borboleta marcada, a bola do Cachorro acha a verdadeira.</p></div>
+            <div class="cz-i"><b>⬆️ Poderes que evoluem</b><p>Cada heroína tem o próprio nível. Com 5 capturas feitas com ela, o poder vai para o nível 2, e com 15, para o 3. Ele dura mais; o Cavalo vai mais longe, o Coelho volta mais perto da borboleta, e Cobra e Cachorro enchem o poder com menos brilhos. No nível 3, o poder também tira mais vida dos vilões.</p></div>
+            <div class="cz-i"><b>🌦️ Clima das fases</b><p>A partir da 2ª fase, o tempo pode mudar:<br>🌧️ <b class="in">Chuva:</b> pule ou desvie das poças, porque nelas você escorrega e troca de faixa mais devagar.<br>💨 <b class="in">Vento:</b> depois do aviso, a rajada empurra você uma faixa.<br>🌫️ <b class="in">Neblina:</b> os obstáculos só aparecem de perto.<br>Nas fases de chefe o tempo fica limpo.</p></div>
             <div class="cz-i"><b>👿 Chefe da Transmissão</b><p>A cada 5 fases, a borboleta não vira 7: ela transforma uma pessoa da rua em vilão. As faixas acendem antes de cada ataque, então saia delas. Fique na faixa do vilão e use a arma; os poderes tiram mais vida. Ao vencer, a pessoa volta ao normal e a borboleta é sua.<br>Vilões: ❄️ Congelante, ⛈️ Tempestade, 🎭 Ilusionista (só uma cópia é a verdadeira), 🗿 Colosso e 👻 Espectro (fica invisível).</p></div>
             <div class="cz-i"><b>🎁 Itens no caminho</b><p>Aparecem numa faixa ao lado do caminho livre.<br>🧲 <b class="in">Ímã:</b> puxa os brilhos de todas as faixas por 7 s.<br>🛡️ <b class="in">Escudo:</b> protege de 1 batida e fica com você até ser usado.<br>❤️ <b class="in">Vida:</b> só aparece quando falta uma, até o máximo de 3.</p></div>
             <div class="cz-i"><b>🎲 Desafio da fase</b><p>A partir da fase 3, cada fase sorteia um desafio, como rua cheia, borboleta arisca ou chuva de brilhos.</p></div>
@@ -4808,7 +4811,7 @@ function czLocked(k){return czTotal()<(CZ_UNLOCK[k]||0);}
 function czCountCapture(){
   // a volta no tempo da Cobra não conta a mesma captura duas vezes
   if(CZ.caps+1<=CZ.capMax)return;CZ.capMax=CZ.caps+1;
-  const n=czTotal()+1;store.set('czTotal',n);
+  const n=czTotal()+1;store.set('czTotal',n);if(CZ.back)bkAddXp(Object.values(CZ_UNLOCK).includes(n));
   for(const k in CZ_UNLOCK)if(CZ_UNLOCK[k]===n){const H=CZ_HEROES[k];setTimeout(()=>{toast('🎉 '+H.ico+' '+H.name+' desbloqueada!');Snd.levelUp();},2300);}
 }
 /* contorno afilado ao longo de uma linha central (caudas, trança) */
@@ -7037,39 +7040,86 @@ BK_LOOK.rooster={leg:GALC.leg[0],legB:GALC.leg[1],boot:GALC.boot[0],trim:GALC.tr
     g.beginPath();g.moveTo(-6,-27);g.quadraticCurveTo(-7,-12,0,-6);g.quadraticCurveTo(7,-12,6,-27);g.closePath();g.fillStyle=C.red;g.fill();g.strokeStyle=OUT;g.lineWidth=2.3;g.stroke();}};
 /* ---------- Galo: escolhe 1 de 4 buffs (não tem arma, então o poder enche mais rápido) ---------- */
 const BK_BUFF=[{k:'turbo',ico:'⚡',name:'TURBO',c:'#ffd54a'},{k:'lenta',ico:'⏳',name:'LENTA',c:'#8fc7ff'},{k:'voo',ico:'🪶',name:'VOO',c:'#9fe3b4'},{k:'canto',ico:'🎵',name:'CANTO',c:'#ffa3b5'}];
-function bkNeed(){return G.czHero==='rooster'?12:BK_NEED;}
+function bkNeed(h){const k=h||G.czHero;return k==='rooster'?12:k==='snake'||k==='dog'?[20,17,14][bkLv(k)-1]:BK_NEED;}
 function bkBuff(E){
   const b=BK.b;BK.ch=0;CZ.pw.uses++;CZ.say={t:E.ico+' '+{turbo:'Turbo!',lenta:'Câmera lenta!',voo:'Voando!',canto:'Cocoricó!'}[E.k],k:1.2};
   if(E.k==='turbo'){bkEff('turbo',4.5);Snd.noise(.4,.2,1800,0,'bandpass');Snd.tone(220,.4,'sawtooth',.08,0,880);}
   else if(E.k==='lenta'){bkEff('slowmo',5.5);Snd.tone(880,.6,'sine',.13,0,220);}
   else if(E.k==='voo'){bkEff('fly',4.8);BK.slide=0;BK.buf=null;Snd.noise(.5,.18,1300,0,'bandpass');Snd.tone(392,.35,'triangle',.12,0,1046);}
-  else{BK.sing=.9;b.daze=2.6;b.d=Math.max(4.4,b.d-4);[[523,.12,0,659],[784,.12,.13,784],[659,.12,.26,784],[988,.5,.4,740]].forEach(q=>Snd.tone(q[0],q[1],'sawtooth',.07,q[2],q[3]));}
+  else{BK.sing=.9;b.daze=2.6*bkLvM();b.d=Math.max(4.4,b.d-4);[[523,.12,0,659],[784,.12,.13,784],[659,.12,.26,784],[988,.5,.4,740]].forEach(q=>Snd.tone(q[0],q[1],'sawtooth',.07,q[2],q[3]));}
 }
 /* troca de heroína na pausa: fase, pontos, vidas e itens continuam */
 function bkSwapHero(old){
-  czWheel(false);const was=old==='rooster'?12:BK_NEED;
+  czWheel(false);const was=bkNeed(old);
   Object.assign(BK,{pwT:0,pwK:null,mark:null,tag:false,hist:[],portal:null,junk:null,fetch:null,luck:null,mice:0,tp:0,dome:0,sing:0,shot:null,sting:null,throwT:0});
   BK.ch=Math.round(BK.ch/was*bkNeed());if(CZ.sub==='run')BK.inv=Math.max(BK.inv,1.2);if(CZ.say)CZ.say=null;bkHUD();
 }
 /* ---------- poderes na corrida nova ---------- */
-function bkEff(e,d){BK.pwK=e;BK.pwT=BK.pwM=d;}
+/* ---------- nível do poder: sobe com as capturas feitas com cada heroína ---------- */
+const BK_LVN=[0,5,15];
+const BK_LVTX={horse:'vai mais longe',rabbit:'volta ainda mais perto da borboleta',snake:'enche com menos brilhos',dog:'enche com menos brilhos'};
+function bkXp(k){const x=store.get('czXp',null);return(x&&x[k])|0;}
+function bkLv(k){const n=bkXp(k||G.czHero);return n>=BK_LVN[2]?3:n>=BK_LVN[1]?2:1;}
+function bkLvM(){return[1,1.25,1.6][bkLv()-1];}
+function bkLvTxt(k){const n=bkXp(k),l=bkLv(k),e=BK_LVTX[k]||'dura mais';return'⬆️ <b>Poder nível '+l+'</b>'+(l>1?' ('+e+')':'')+' · '+(l<3?n+'/'+BK_LVN[l]+' capturas com ela para o nível '+(l+1)+(l===1?': '+e:''):'máximo!');}
+function bkAddXp(late){
+  const k=G.czHero,x=store.get('czXp',null)||{},H=CZ_HEROES[k];x[k]=(x[k]|0)+1;store.set('czXp',x);
+  if(BK_LVN.indexOf(x[k])>0)setTimeout(()=>{toast('⬆️ '+H.ico+' '+H.name+': poder nível '+bkLv(k)+'!');Snd.levelUp();},late?5200:2300);
+}
+/* ---------- clima das fases ---------- */
+const BK_WX={chuva:{ico:'🌧️',name:'CHUVA',txt:'As poças fazem escorregar!'},vento:{ico:'💨',name:'VENTO',txt:'A rajada empurra uma faixa!'},neblina:{ico:'🌫️',name:'NEBLINA',txt:'Só dá para ver de perto!'}};
+const BK_FOGZ=31;
+function bkPickWx(){ // fase 1 e chefes: tempo limpo; neblina não cai junto com rua cheia
+  BK.pud=[];BK.slip=0;BK.wind={t:rand(2.5,4),w:0,dir:1,b:0};
+  BK.wx=CZ.p<2||bkIsBoss()?null:pick(['chuva','vento','neblina','limpo'].filter(k=>k!==BK.lastWx&&!(k==='neblina'&&BK.ev==='rua')));BK.lastWx=BK.wx;if(BK.wx==='limpo')BK.wx=null;
+}
+function bkUpdWx(dt){
+  if(BK.slip>0){BK.slip-=dt;BK.swV+=Math.sin(T*26)*dt*46;}
+  if(BK.wx==='chuva'){
+    for(const q of BK.pud){const z=q.z-CZ.dist;if(!q.hit&&z<.6&&z>-.7&&BK.y<.12&&BK.pwK!=='fly'&&Math.abs(q.l*BK_LANE-BK.fx)<.95){q.hit=true;BK.slip=1;const p=bkP(BK.fx,0,0);for(let i=0;i<16;i++)G.parts.push({k:'drop',x:p[0]+rand(-34,34),y:p[1],vx:rand(-190,190),vy:rand(-260,-80),r:rand(3,7),c:pick(['#bfe3ff','#8cc8f5','#fff']),life:rand(.3,.55),t:0});bkText(BK.fx,2.8,0,'Escorregou!','#d6efff',26);Snd.noise(.25,.2,1500,0,'bandpass');}}
+    BK.pud=BK.pud.filter(q=>q.z>CZ.dist-5);
+  }else if(BK.wx==='vento'){
+    const W0=BK.wind;if(W0.b>0)W0.b-=dt;
+    if(W0.w>0){W0.w-=dt;if(W0.w<=0){W0.b=.55;W0.t=rand(3.6,5.6);Snd.noise(.6,.24,700,0,'bandpass');const n=clamp(BK.lane+W0.dir,-1,1);if(BK.pwK!=='fly'&&n!==BK.lane){BK.lane=n;BK.swV-=W0.dir*4.4;}}}
+    else{W0.t-=dt;if(W0.t<=0){ // só sopra quando há espaço para corrigir depois
+      const a=CZ.dist+BK.v*.95-1.2,z=CZ.dist+BK.v*(.95+.68);if(BK.rows.some(o=>o.z>a&&o.z<z))W0.t=.15;else{W0.dir=BK.lane===-1?1:BK.lane===1?-1:pick([-1,1]);W0.w=.95;Snd.noise(.8,.09,1200,0,'bandpass');}}}
+  }
+}
+function bkWxGround(g,tod){ // antes dos obstáculos: poças e neblina
+  if(BK.wx==='chuva'){
+    for(let i=BK.pud.length-1;i>=0;i--){const q=BK.pud[i],z=q.z-CZ.dist;if(z>BK_FAR-14||z<-1.7)continue;const x=q.l*BK_LANE,a=bkP(x,0,z+.6),b=bkP(x,0,z-.4),y=(a[1]+b[1])/2,r=(b[1]-a[1])/2,w=.86*(a[2]+b[2])/2;g.save();g.globalAlpha=clamp((BK_FAR-14-z)/10,0,1)*clamp((z+1.7)/1.1,0,1);ell(g,(a[0]+b[0])/2,y,w,r);g.fillStyle='#4f8fc4';g.fill();g.strokeStyle='#e4f4ff';g.lineWidth=Math.max(1.2,.05*b[2]);g.stroke();ell(g,(a[0]+b[0])/2-w*.24,y-r*.2,w*.42,r*.36);g.fillStyle='rgba(215,240,255,.75)';g.fill();const u=(T*1.6+q.z)%1;g.globalAlpha*=1-u;g.strokeStyle='#fff';g.lineWidth=1.5;ell(g,(a[0]+b[0])/2+w*.3,y+r*.2,w*.4*u,r*.4*u);g.stroke();g.restore();}
+  }else if(BK.wx==='neblina'){
+    const h=bkHor,y1=bkP(0,0,BK_FOGZ)[1],y2=bkP(0,0,11)[1],q=g.createLinearGradient(0,h-230,0,y2),n=y2-h+230,c=a=>'rgba(232,236,244,'+a+')';q.addColorStop(0,c(.35));q.addColorStop(clamp(200/n,0,1),c(.95));q.addColorStop(clamp((y1-h+230)/n,0,1),c(.93));q.addColorStop(1,c(0));g.fillStyle=q;g.fillRect(-20,h-230,W+40,n);g.fillStyle=c(.35);g.fillRect(-20,-20,W+40,h-210);
+  }
+}
+function bkWxTop(g){ // por cima de tudo: chuva, folhas e aviso do vento
+  if(BK.wx==='chuva'){
+    g.save();g.fillStyle='rgba(38,58,110,.16)';g.fillRect(-20,-20,W+40,H+40);g.strokeStyle='rgba(222,240,255,.55)';g.lineWidth=2;g.beginPath();const n=BK.q?22:46;for(let i=0;i<n;i++){const sp=1.5+(i%5)*.16,u=(T*sp+i*.618)%1,x=((i*97.3)%(W+120))-20-u*70,y=u*(H+90)-60,l=20+(i%4)*7;g.moveTo(x,y);g.lineTo(x-l*.22,y+l);}g.stroke();g.restore();
+  }else if(BK.wx==='vento'){
+    const w=BK.wind,on=w.w>0||w.b>0,k=w.b>0?1:w.w>0?.6:.22,d=w.dir;g.save();g.strokeStyle='rgba(255,255,255,'+(.75*k)+')';g.lineCap='round';g.lineWidth=3;g.beginPath();for(let i=0;i<9;i++){const u=((T*(on?1.5:.5)+i*.37)%1),x=d>0?u*(W+240)-120:W+120-u*(W+240),y=170+((i*131)%430),l=(50+(i%3)*26)*d;g.moveTo(x,y);g.quadraticCurveTo(x+l*.5,y-10,x+l,y+2);}g.stroke();
+    for(let i=0;i<7;i++){const u=((T*(on?.9:.3)+i*.143)%1),x=d>0?u*(W+80)-40:W+40-u*(W+80),y=200+((i*173)%360)+Math.sin(T*5+i)*22;g.save();g.translate(x,y);g.rotate(T*5+i*2);ell(g,0,0,9,4.5);g.fillStyle=['#d98a2b','#8fae3c','#c2571d'][i%3];g.fill();g.strokeStyle=OUT;g.lineWidth=1.5;g.stroke();g.restore();}
+    if(w.w>0){const y=232,o=Math.sin(T*16)*6*d;g.globalAlpha=Math.min(1,(.95-w.w)*8);rr(g,W/2-112,y-30,224,60,20);g.fillStyle='rgba(30,14,60,.86)';g.fill();g.strokeStyle='#bfe3ff';g.lineWidth=4;g.stroke();g.fillStyle='#fff';g.font='700 25px '+FONT_B;g.textAlign='center';g.textBaseline='middle';g.fillText('VENTO',W/2,y);g.fillStyle='#bfe3ff';for(let i=0;i<2;i++){const x=W/2+d*(68+i*22)+o;g.beginPath();g.moveTo(x-d*8,y-14);g.lineTo(x+d*8,y);g.lineTo(x-d*8,y+14);g.closePath();g.fill();}}
+    g.restore();
+  }
+}
+function bkEff(e,d){BK.pwK=e;BK.pwT=BK.pwM=d*bkLvM();}
 function bkClone(o){return o.map(q=>({...q}));}
 function bkSnap(){const c=(o,k)=>{const r={};for(const q of k)r[q]=o[q];return r;};
-  return{cz:c(CZ,['p','dist','caps','streak','best','abHits','scoreDist']),g:c(G,['score','lives','level','caught','maxCombo']),bk:c(BK,['v','lane','ev','next','rowN','safe','perf','esc','mag','itN','lastIt']),b:{...BK.b},rows:bkClone(BK.rows),stars:bkClone(BK.stars),bs:BK.bs?JSON.stringify(BK.bs):null};}
+  return{cz:c(CZ,['p','dist','caps','streak','best','abHits','scoreDist']),g:c(G,['score','lives','level','caught','maxCombo']),bk:c(BK,['v','lane','ev','wx','next','rowN','safe','perf','esc','mag','itN','lastIt']),b:{...BK.b},rows:bkClone(BK.rows),stars:bkClone(BK.stars),bs:BK.bs?JSON.stringify(BK.bs):null};}
 function bkClear(n){const z=CZ.dist+n;BK.rows=BK.rows.filter(o=>o.z>z);BK.stars=BK.stars.filter(o=>o.z>CZ.dist);}
 function bkGoMark(){ // Cobra: volta tudo daquele momento
-  const S=BK.mark;BK.mark=null;Object.assign(CZ,S.cz);Object.assign(G,S.g);Object.assign(BK,S.bk);BK.bs=S.bs?JSON.parse(S.bs):null;BK.b={...S.b};BK.rows=bkClone(S.rows);BK.stars=bkClone(S.stars);
+  const S=BK.mark;BK.mark=null;Object.assign(CZ,S.cz);Object.assign(G,S.g);Object.assign(BK,S.bk);BK.bs=S.bs?JSON.parse(S.bs):null;BK.b={...S.b};BK.rows=bkClone(S.rows);BK.stars=bkClone(S.stars);BK.pud=[];BK.slip=0;BK.wind.w=0;
   Object.assign(BK,{sv:null,cap:null,shot:null,y:0,vy:0,slide:0,inv:1.5,hurt:0,pwT:0,pwK:null,white:.8});bkClear(9);CZ.sub='run';CZ.subT=0;G.counts.cbfly=CZ.caps;CZ.say=null;
   renderHearts('gain');Music.setLevel(CZ.p);updateHUD();banner('DE VOLTA!','Fase '+CZ.p+' · '+G.lives+(G.lives===1?' vida':' vidas'));Snd.tone(1100,.45,'sine',.14,0,280);Snd.noise(.4,.12,1800,0,'bandpass');
 }
 function bkDoMark(){BK.mark=bkSnap();BK.ch=0;CZ.pw.uses++;bkText(BK.fx,3,0,'📍 Momento marcado!','#ffffff',26);Snd.tone(660,.12,'triangle',.12);Snd.tone(990,.2,'triangle',.12,.1);}
 function bkRewind(){ // Coelho: sai do portal alguns segundos antes, com a vida que tinha
   const S=BK.portal.S,lv=Math.max(G.lives,S.g.lives),back=lv>G.lives,d=Math.min(BK.b.d,S.b.d);
-  CZ.dist=S.cz.dist;BK.next=S.bk.next;BK.rows=bkClone(S.rows);BK.stars=bkClone(S.stars).filter(s=>!s.it);BK.b.d=Math.max(5,d-3);G.lives=lv;BK.inv=1.3;BK.hist=[];bkClear(11);BK.white=1;renderHearts('gain');updateHUD();CZ.say={t:back?'Vida de volta!':'Voltei no tempo!',k:1.5};Snd.right();
+  CZ.dist=S.cz.dist;BK.next=S.bk.next;BK.rows=bkClone(S.rows);BK.stars=bkClone(S.stars).filter(s=>!s.it);BK.b.d=Math.max(5,d-1-2*bkLv());G.lives=lv;BK.inv=1.3;BK.hist=[];bkClear(11);BK.white=1;renderHearts('gain');updateHUD();CZ.say={t:back?'Vida de volta!':'Voltei no tempo!',k:1.5};Snd.right();
 }
 function bkLuck(){
   const b=BK.b,L=pick(CZ_LUCK.filter(l=>l.k!==CZ.pw.lastLuck));CZ.pw.lastLuck=L.k;BK.luck={ico:L.ico,t:0};bkText(0,4.4,0,L.name+': '+L.txt,'#ffffff',24);
-  if(L.k==='mel')bkEff('honey',3.4);else if(L.k==='rede'){b.d-=5;b.daze=1.6;}else if(L.k==='patins')bkEff('skate',4);else if(L.k==='guarda')bkEff('shield',5.5);else bkEff('fan',2.3);
+  if(L.k==='mel')bkEff('honey',3.4);else if(L.k==='rede'){b.d-=4+bkLv();b.daze=1.6*bkLvM();}else if(L.k==='patins')bkEff('skate',4);else if(L.k==='guarda')bkEff('shield',5.5);else bkEff('fan',2.3);
 }
 function bkUse(k){ // devolve false quando ainda não dá para usar
   const b=BK.b,no=t=>{bkText(BK.fx,3,0,t,'#ffffff',24);czPwNudge();return false;};
@@ -7082,13 +7132,13 @@ function bkUse(k){ // devolve false quando ainda não dá para usar
   if(k==='cat'){bkEff('smash',5);Snd.noise(.35,.2,1400,0,'bandpass');Snd.tone(150,.35,'sawtooth',.09,0,420);}
   else if(k==='fox'){bkEff('fool',2.6);Snd.tone(523,.5,'sine',.12,0,1046);Snd.tone(784,.5,'sine',.08,.12,392);}
   else if(k==='bug'){bkLuck();Snd.tone(784,.1,'triangle',.12);Snd.tone(988,.1,'triangle',.12,.09);Snd.tone(1319,.25,'triangle',.12,.18);}
-  else if(k==='turtle'){bkEff('shield',5.5);if(b.d<=20){b.daze=1.8;BK.dome=1.8;}Snd.tone(262,.5,'sine',.14,0,523);Snd.tone(392,.5,'triangle',.08,.08);}
-  else if(k==='horse'){const D=Math.min(9,b.d-5);b.d-=D;CZ.dist+=14;bkClear(12);BK.next=Math.max(BK.next,CZ.dist+16);BK.inv=.8;BK.tp=.5;BK.white=.7;Snd.noise(.3,.2,3200,0,'highpass');Snd.tone(300,.3,'sine',.12,0,1500);bkText(BK.fx,3.2,0,'-'+Math.round(D)+' m!','#aac8ff',32);}
+  else if(k==='turtle'){bkEff('shield',5.5);if(b.d<=20)b.daze=BK.dome=1.8*bkLvM();Snd.tone(262,.5,'sine',.14,0,523);Snd.tone(392,.5,'triangle',.08,.08);}
+  else if(k==='horse'){const D=Math.min(7+2*bkLv(),b.d-5);b.d-=D;CZ.dist+=14;bkClear(12);BK.next=Math.max(BK.next,CZ.dist+16);BK.inv=.8;BK.tp=.5;BK.white=.7;Snd.noise(.3,.2,3200,0,'highpass');Snd.tone(300,.3,'sine',.12,0,1500);bkText(BK.fx,3.2,0,'-'+Math.round(D)+' m!','#aac8ff',32);}
   else if(k==='rabbit'){BK.portal={t:0,S:BK.hist[0]};BK.inv=2;Snd.tone(300,.5,'sine',.14,0,1300);Snd.noise(.5,.12,2600,0,'highpass');}
   else if(k==='monkey'){const J=pick(CZ_JUNK.filter(j=>j[0]!==CZ.pw.lastJunk));CZ.pw.lastJunk=J[0];BK.junk={ico:J[0],t:0};BK.throwT=0;bkText(0,4.4,0,J[1]+'!','#ffffff',26);Snd.tone(420,.12,'square',.08,0,840);Snd.tone(630,.16,'square',.08,.14,1100);}
   else if(k==='rat'){bkEff('mice',6);BK.mice=5;bkPuff();for(let i=0;i<5;i++)Snd.tone(1100+i*140,.07,'triangle',.1,i*.06);}
   else if(k==='dog'){BK.tag=false;if(BK.bs)b.daze=2;else BK.fetch={t:0,d0:b.d};Snd.tone(500,.1,'square',.09,0,300);Snd.tone(520,.12,'square',.09,.16,300);}
-  else{bkEff('sting',2.4);b.daze=2.4;BK.sting={t:0};Snd.tone(1400,.3,'sawtooth',.06,0,700);Snd.noise(.2,.12,5200,0,'highpass');}
+  else{bkEff('sting',2.4);b.daze=2.4*bkLvM();BK.sting={t:0};Snd.tone(1400,.3,'sawtooth',.06,0,700);Snd.noise(.2,.12,5200,0,'highpass');}
   return true;
 }
 function bkElem(E){ // Dragão: depois de escolher a fatia
@@ -7096,7 +7146,7 @@ function bkElem(E){ // Dragão: depois de escolher a fatia
   const b=BK.b;BK.ch=0;CZ.pw.uses++;BK.throwT=.42;CZ.say={t:E.ico+' '+E.name[0]+E.name.slice(1).toLowerCase()+'!',k:1.2};
   if(E.k==='vento'){bkEff('fan',2.7);Snd.noise(.9,.2,900,0,'bandpass');}
   else if(E.k==='agua'){bkEff('wave',2.8);Snd.noise(1.1,.26,500,0,'lowpass');}
-  else{BK.bolt=.55;b.daze=2.2;b.d-=3;G.shake=9;Snd.noise(.35,.34,3200,0,'highpass');Snd.tone(90,.5,'sawtooth',.14,0,40);}
+  else{BK.bolt=.55;b.daze=2.2*bkLvM();b.d-=2+bkLv();G.shake=9;Snd.noise(.35,.34,3200,0,'highpass');Snd.tone(90,.5,'sawtooth',.14,0,40);}
 }
 function bkPuff(){const p=bkP(BK.fx,0,0);for(let i=0;i<24;i++)G.parts.push({k:'drop',x:p[0]+rand(-46,46),y:p[1]-rand(0,110),vx:rand(-160,160),vy:rand(-190,20),r:rand(6,13),c:pick(['#ffffff','#e3e6f0','#f2a3b3']),life:rand(.25,.5),t:0});}
 function bkUpdPw(dt){
@@ -7172,7 +7222,7 @@ function bkCfg(p){
 }
 function bkNew(){
   czNew(false);CZ.back=true;CZ.grace=0;CZ.say=null;bkCv=0;bkCX=0;bkView();
-  Object.assign(BK,{v:4,lane:0,hx:0,hxT:0,fx:0,y:0,vy:0,slide:0,buf:null,bufT:0,ph:0,inv:0,hurt:0,sw:0,swV:0,cool:0,throwT:0,ch:bkNeed()/2,pwT:0,pwK:null,mark:null,tag:false,hist:[],histT:0,portal:null,junk:null,fetch:null,luck:null,mice:0,tp:0,bolt:0,dome:0,sing:0,white:0,esc:false,mag:0,itN:5,lastIt:null,bs:null,ev:null,rows:[],stars:[],next:44,rowN:0,safe:0,b:{d:24,lane:0,x:0,y:2.6,t:2.5,daze:0,flap:0,glow:0},shot:null,sv:null,cam:0,cv:0,perf:true,hint:null,hintT:0,slow:1,done:store.get('bkTut',null)||{side:0,up:0,down:0},ft:16,q:0,lastN:0,puffs:[]});
+  Object.assign(BK,{v:4,lane:0,hx:0,hxT:0,fx:0,y:0,vy:0,slide:0,buf:null,bufT:0,ph:0,inv:0,hurt:0,sw:0,swV:0,cool:0,throwT:0,ch:bkNeed()/2,pwT:0,pwK:null,mark:null,tag:false,hist:[],histT:0,portal:null,junk:null,fetch:null,luck:null,mice:0,tp:0,bolt:0,dome:0,sing:0,white:0,esc:false,mag:0,itN:5,lastIt:null,bs:null,wx:null,lastWx:null,pud:[],slip:0,wind:{t:3,w:0,dir:1,b:0},ev:null,rows:[],stars:[],next:44,rowN:0,safe:0,b:{d:24,lane:0,x:0,y:2.6,t:2.5,daze:0,flap:0,glow:0},shot:null,sv:null,cam:0,cv:0,perf:true,hint:null,hintT:0,slow:1,done:store.get('bkTut',null)||{side:0,up:0,down:0},ft:16,q:0,lastN:0,puffs:[]});
 }
 function bkStart(){
   bkNew();
@@ -7197,6 +7247,7 @@ function bkSpawn(C){
     let ad=gapM*rand(.92,1.18)+(teach?14:0);
     // item no meio de um espaço maior, numa faixa vizinha: dá para pegar e voltar
     if(!teach&&--BK.itN<=0){BK.itN=Math.round(rand(6,9));ad+=C.v*.55;bkPutItem(z+ad*.5,pick(L.filter(q=>q!==safe&&Math.abs(q-safe)<2)));}
+    if(BK.wx==='chuva'&&BK.rowN%2===1&&ad>9)BK.pud.push({l:Math.random()<.6?safe:pick(L),z:z+ad*.42,hit:false});
     BK.safe=safe;BK.rowN++;BK.next+=ad;
   }
 }
@@ -7293,10 +7344,11 @@ function bkCapture(){
 function bkNextPhase(){
   CZ.caps++;G.caught=CZ.caps;G.counts.cbfly=CZ.caps;CZ.p++;G.level=CZ.p;
   BK.bs=null;BK.ev=CZ.p<3||bkIsBoss()?null:pick(Object.keys(BK_EV).filter(k=>k!==BK.ev));
+  bkPickWx();
   if(G.lives<3){G.lives++;renderHearts('gain');Snd.heart();}
   BK.ch=Math.min(bkNeed(),BK.ch+5);CZ.ab.cd=0;CZ.sub='run';CZ.subT=0;BK.sv=null;BK.cap=null;BK.perf=true;BK.rows=[];BK.stars=[];BK.next=CZ.dist+42;BK.v=6;BK.hist=[];
   Object.assign(BK.b,{d:24+Math.min(6,CZ.p),lane:pick([-1,0,1]),t:2.2,daze:0,pop:0});
-  const E=BK_EV[BK.ev];banner('FASE '+CZ.p,bkIsBoss()?'Esta borboleta está estranha… cuidado!':E?E.name+' · '+E.txt:'A nova borboleta voa mais rápido!');Music.setLevel(CZ.p);updateHUD();
+  const E=BK_EV[BK.ev],X=BK_WX[BK.wx];if(X&&E)toast(X.ico+' '+X.name+': '+X.txt);banner('FASE '+CZ.p,bkIsBoss()?'Esta borboleta está estranha… cuidado!':E?E.name+' · '+E.txt:X?X.name+' · '+X.txt:'A nova borboleta voa mais rápido!');Music.setLevel(CZ.p);updateHUD();
 }
 function bkBz(){return 4.5+BK.b.d*.5;}
 /* ---------- atualização ---------- */
@@ -7315,7 +7367,7 @@ function bkUpdate(dt0){
   const dz=BK.v*dt,d0=CZ.dist;CZ.dist+=dz;BK.ph+=dt*(5+BK.v*.72);
   CZ.scoreDist+=dz;while(CZ.scoreDist>=10){CZ.scoreDist-=10;G.score+=1;}
   // faixa: chega rápido e sem tranco
-  const tx=(sv||cap?0:BK.lane)*BK_LANE,k=1-Math.exp(-dt*17);BK.fx+=(tx-BK.fx)*k;bkCX+=((BK.fx*.62)-bkCX)*(1-Math.exp(-dt*8));
+  const tx=(sv||cap?0:BK.lane)*BK_LANE,k=1-Math.exp(-dt*(BK.slip>0?5.2:17));BK.fx+=(tx-BK.fx)*k;bkCX+=((BK.fx*.62)-bkCX)*(1-Math.exp(-dt*8));
   BK.swV+=(-BK.sw*120-BK.swV*13)*dt;BK.sw+=BK.swV*dt;
   if(BK.pwK==='fly'){BK.y+=(2.3+Math.sin(T*5)*.12-BK.y)*Math.min(1,dt*6);BK.vy=0;BK.slide=0;BK.buf=null;b.d=Math.max(4.4,b.d);if(b.d<=4.5)BK.pwT=Math.min(BK.pwT,.01);}
   else if(BK.y>0||BK.vy>0){BK.y+=BK.vy*dt;BK.vy-=30.5*dt;if(BK.y<=0){BK.y=0;BK.vy=0;bkDust();}}
@@ -7482,7 +7534,7 @@ function bkUpdBoss(dt,C){
   S.atk=S.atk.filter(a=>!a.done);for(const f of S.fl)f.t+=dt;S.fl=S.fl.filter(f=>f.t<.32);
 }
 /* poderes também machucam o vilão */
-function bkBossPw(k){const S=BK.bs;if(!S||S.st!=='fight')return;S.pend={t:k==='monkey'||k==='dog'?.6:.4,n:k==='rooster'?4:k==='dog'?3:k==='rabbit'?1:2};}
+function bkBossPw(k){const S=BK.bs;if(!S||S.st!=='fight')return;S.pend={t:k==='monkey'||k==='dog'?.6:.4,n:k==='rooster'?4:k==='dog'?3:k==='rabbit'?1:2};if(bkLv(k)===3)S.pend.n++;}
 function bkBossGround(g){ // faixas perigosas acendem no chão
   const S=BK.bs;if(!S||S.st!=='fight'||CZ.sub!=='run')return;const c=BK_VIL[S.k].c,zz=bkBz()-.6;
   for(const a of S.atk){if(a.t<0||!a.l)continue;const u=clamp(a.t/a.T,0,1),al=(.2+.36*u)*(.7+.3*Math.sin(T*26));
@@ -7521,7 +7573,7 @@ function bkBossTop(g){
   for(let i=0;i<n;i++){rr(g,x+8+i*(cw+gp),y+1,cw,16,5);g.fillStyle=i<S.hp?(S.hit>0?'#fff':V.c):'rgba(255,255,255,.16)';g.fill();}g.restore();
 }
 function bkUpdRun(dt,C,d0){
-  const b=BK.b;if(BK.bs){bkUpdBoss(dt,C);if(!BK.bs||G.state!=='playing')return;}else{bkSpawn(C);
+  const b=BK.b;if(BK.bs){bkUpdBoss(dt,C);if(!BK.bs||G.state!=='playing')return;}else{bkSpawn(C);bkUpdWx(dt);
   // borboleta: perde terreno aos poucos; errar devolve distância
   let cl=C.close;if(b.daze>0){b.daze-=dt;cl+=3.4;}cl+={turbo:3.2,slowmo:2.2,fly:2.4,smash:2.2,skate:2.8,mice:1.2,fool:4.4,fan:4.4,honey:3.2,dizzy:3.2}[BK.pwK]||0;if(BK.hurt>0)cl=0;b.d=Math.min(40,b.d-cl*dt);
   b.t-=dt;if(b.t<=0&&b.daze<=0&&!BK.shot){b.lane=pick([-1,0,1].filter(l=>l!==b.lane&&Math.abs(l-b.lane)<2));b.t=C.lane*rand(.8,1.3);}
@@ -7626,7 +7678,7 @@ function bkRenderEnv(g,th,tod){
 function bkPost(g,x,z,col){const a=bkP(x-.14,0,z),b=bkP(x+.14,bkCH+2.2,z);g.fillStyle=col;g.fillRect(a[0],b[1],b[0]-a[0],a[1]-b[1]);}
 function bkBeam(g,z,col,leaf){const a=bkP(-4.2,bkCH+2.2,z),b=bkP(4.2,bkCH+2.6,z);g.fillStyle=col;g.fillRect(a[0],b[1],b[0]-a[0],a[1]-b[1]);g.fillStyle=leaf;for(let i=0;i<9;i++){circ(g,lerp(a[0],b[0],i/8),b[1]+(i%2)*.12*a[2],.42*a[2]);g.fill();}}
 function bkDrawOb(g,o){
-  const D=BK_OB[o.t],z=o.z-CZ.dist;if(z<-3.6||(o.hit&&BK.pwK==='smash'))return;const x=D.wide?0:o.l*BK_LANE,p=bkP(x,0,z),al=clamp((BK_FAR-z)/10,0,1)*clamp((z+3.6)/1.6,0,1)*(z<-.6?.55:1);
+  const D=BK_OB[o.t],z=o.z-CZ.dist;if(z<-3.6||(o.hit&&BK.pwK==='smash'))return;const x=D.wide?0:o.l*BK_LANE,p=bkP(x,0,z),al=clamp((BK_FAR-z)/10,0,1)*clamp((z+3.6)/1.6,0,1)*(z<-.6?.55:1)*(BK.wx==='neblina'?clamp((BK_FOGZ-z)/9,0,1):1);if(al<=0)return;
   g.globalAlpha=.26*al;g.fillStyle='#1c1436';ell(g,p[0],p[1],D.w*.54*p[2],.2*p[2]);g.fill();g.globalAlpha=1;
   bkBill(g,bkObS(o.t),x,o.hit?-.1:0,z,al);
   // seta: só no obstáculo da sua faixa, quando já está perto
@@ -7666,6 +7718,7 @@ function bkDrawIt(g){ // o que está ligado agora, em volta da heroína
   if(BK.mag>0){const x=p[0]+(BK.fx<-.8?1:-1)*96*s,my=p[1]-150*s,r=25;g.save();if(BK.mag<1.5)g.globalAlpha=.55+.45*Math.sin(T*18);circ(g,x,my,r);g.fillStyle='rgba(255,253,246,.95)';g.fill();g.strokeStyle=OUT;g.lineWidth=7;g.stroke();g.strokeStyle='#e5384f';g.lineWidth=4;g.beginPath();g.arc(x,my,r,-Math.PI/2,-Math.PI/2+TAU*BK.mag/BK_MAG);g.stroke();bkItIcon(g,'ima',x,my,16);g.restore();}
 }
 function bkStar(g,s){
+  if(BK.wx==='neblina'&&s.z-CZ.dist>BK_FOGZ-4)return;
   if(s.it){bkItem(g,s);return;}
   if(s.got)return;const z=s.z-CZ.dist;if(z>44||z<-2)return;const p=bkP(s.l*BK_LANE,s.y,z),r=.27*p[2];g.globalAlpha=clamp((44-z)/8,0,1);
   if(r<2.4){g.fillStyle='#ffd23f';circ(g,p[0],p[1],r);g.fill();g.globalAlpha=1;return;}
@@ -7703,7 +7756,7 @@ function bkRender0(){
   const sv=CZ.sub==='seven',cap=CZ.sub==='capture';
   g.save();
   if(cap){const k=clamp((CZ.subT-.9)/.7,0,1),e=k*k*(3-2*k),z=1+.32*e;g.translate(W/2,520);g.scale(z,z);g.translate(-W/2,-520);}
-  bkRenderEnv(g,th,tod);
+  bkRenderEnv(g,th,tod);if(BK.wx)bkWxGround(g,tod);
   if(!sv&&!cap)bkSpeed(g);
   if(BK.bs)bkBossGround(g);
   // objetos, de longe para perto
@@ -7730,6 +7783,7 @@ function bkRender0(){
   if(sv)bkDrawSeven(g,hand);
   if(cap){const c=BK.cap,t=CZ.subT;if(t<1){czWpnPath(g,hand,c.x,c.y,1,true,true);}
     const u=clamp((t-1.2)/.6,0,1),x=c.cx||c.x,y=c.cy||c.y;if(u>0){const q=g.createRadialGradient(x,y,2,x,y,46);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.4,'rgba(200,170,255,.7)');q.addColorStop(1,'rgba(120,80,255,0)');g.fillStyle=q;circ(g,x,y,46);g.fill();}bkFly(g,x,y,lerp(84,34,u),T*10,{glow:.5*(1-u)});}
+  if(BK.wx&&!cap)bkWxTop(g);
   drawFx(g);
   if(CZ.say&&!cap){const p=bkP(BK.fx,BK.y,0),s=bkS0*2.12/178;bkBubble(g,p[0]+(BK.fx>.8?-1:1)*96*s,p[1]-232*s,CZ.say.t);}
   g.restore();
@@ -9568,7 +9622,7 @@ function czPaintPreviews(){for(const cv of $$('canvas[data-czprev]')){const p=cz
 function czChooseScene(k){Snd.init();Snd.click();switchScene(k);store.set('czScene',k);syncUI();toast(SCENES[k].icon+' '+SCENES[k].label+' selecionado');}
 function czRenderHeroes(){
   const box=$('#czHeroes');if(!box)return;
-  box.innerHTML=$('#czSwapGrid').innerHTML=Object.keys(CZ_HEROES).map(k=>{const H=CZ_HEROES[k],lk=czLocked(k);return'<button class="cz-hcard'+(G.czHero===k?' active':'')+(lk?' locked':'')+'" data-czhero="'+k+'" role="radio" aria-checked="'+(G.czHero===k)+'"'+(lk?' aria-label="'+H.name+', bloqueada: '+CZ_UNLOCK[k]+' capturas"':'')+'><span class="check">✓</span><canvas width="200" height="220" data-czhprev="'+k+'"></canvas>'+(lk?'<em class="lk">🔒'+CZ_UNLOCK[k]+'</em>':'')+'<b>'+H.name+'</b></button>';}).join('');
+  box.innerHTML=$('#czSwapGrid').innerHTML=Object.keys(CZ_HEROES).map(k=>{const H=CZ_HEROES[k],lk=czLocked(k);return'<button class="cz-hcard'+(G.czHero===k?' active':'')+(lk?' locked':'')+'" data-czhero="'+k+'" role="radio" aria-checked="'+(G.czHero===k)+'"'+(lk?' aria-label="'+H.name+', bloqueada: '+CZ_UNLOCK[k]+' capturas"':'')+'><span class="check">✓</span>'+(!lk&&bkLv(k)>1?'<i class="lv" aria-label="poder nível '+bkLv(k)+'">'+bkLv(k)+'</i>':'')+'<canvas width="200" height="220" data-czhprev="'+k+'"></canvas>'+(lk?'<em class="lk">🔒'+CZ_UNLOCK[k]+'</em>':'')+'<b>'+H.name+'</b></button>';}).join('');
   {const n=czTotal(),nx=Object.keys(CZ_UNLOCK).find(czLocked);$('#czTot').textContent=nx?' · 🦋 '+n+'/'+CZ_UNLOCK[nx]+' PARA LIBERAR: '+CZ_HEROES[nx].name.toUpperCase():'';}
   czPaintHeroCards();
 }
@@ -9596,7 +9650,7 @@ function czSyncUI(){
   for(const b of $$('[data-area]')){const on=b.dataset.area===(cz?'chase':'orig');b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');}
   if(cz){$('#czCurSceneIco').textContent=S.icon;$('#czCurScene').textContent=S.label;}
   $('#czCurDiff').textContent='Nível: '+D.name;
-  {const HH=CZ_HEROES[G.czHero]||CZ_HEROES.bee;const hi=$('#czHIco');if(hi)hi.textContent=HH.ico;const cv=$('#czHero');if(cv)cv.setAttribute('aria-label','Heroína '+HH.name+' correndo atrás da borboleta');$('#czPwTxt').innerHTML=$('#czSwapTxt').innerHTML='<b>'+HH.ico+' '+HH.name+'</b> · ★ '+HH.wp+'<br><b>'+HH.pw.ico+' '+HH.pw.name+':</b> '+(BK_PWTXT[G.czHero]||HH.pw.txt+' <i>(corrida clássica, de lado)</i>');for(const b of $$('[data-czhero]')){const on=b.dataset.czhero===G.czHero;b.classList.toggle('active',on);b.setAttribute('aria-checked',on?'true':'false');}}$('#czCurBest').textContent='Melhor: '+REC.chase.best;
+  {const HH=CZ_HEROES[G.czHero]||CZ_HEROES.bee;const hi=$('#czHIco');if(hi)hi.textContent=HH.ico;const cv=$('#czHero');if(cv)cv.setAttribute('aria-label','Heroína '+HH.name+' correndo atrás da borboleta');$('#czPwTxt').innerHTML=$('#czSwapTxt').innerHTML='<b>'+HH.ico+' '+HH.name+'</b> · ★ '+HH.wp+'<br><b>'+HH.pw.ico+' '+HH.pw.name+':</b> '+(BK_PWTXT[G.czHero]||HH.pw.txt+' <i>(corrida clássica, de lado)</i>')+'<br>'+bkLvTxt(G.czHero);for(const b of $$('[data-czhero]')){const on=b.dataset.czhero===G.czHero;b.classList.toggle('active',on);b.setAttribute('aria-checked',on?'true':'false');}}$('#czCurBest').textContent='Melhor: '+REC.chase.best;
   for(const b of $$('[data-czdiff]'))b.classList.toggle('active',b.dataset.czdiff===G.czDiff);
   $('#czDiffNote').textContent=D.note;
   const ht=$('#czHintsTog');ht.textContent='⌨️ Dicas de teclas na tela: '+(G.czHints?'SIM':'NÃO');ht.classList.toggle('off',!G.czHints);
